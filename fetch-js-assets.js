@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const https = require('https');
 
-const SITE = path.join(__dirname, 'site');
+const SITE = path.join(__dirname, 'public');
 const NUXT = path.join(SITE, '_nuxt');
 const ORIGIN = 'https://kprverse.com';
 const EXT = '(mp3|wav|ogg|mp4|webm|mov|png|jpg|jpeg|svg|webp|avif|woff2?|ttf|otf|json|ktx2|hdr|exr|glb|gltf|bin|wasm|zip)';

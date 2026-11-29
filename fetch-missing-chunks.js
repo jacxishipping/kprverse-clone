@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const https = require('https');
 
-const NUXT_DIR = path.join(__dirname, 'site', '_nuxt');
+const NUXT_DIR = path.join(__dirname, 'public', '_nuxt');
 const ORIGIN = 'https://kprverse.com/_nuxt/';
 
 function download(url, dest) {

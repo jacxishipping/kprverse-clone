@@ -5,7 +5,7 @@ const http = require('http');
 const https = require('https');
 const { spawn } = require('child_process');
 
-const SITE = path.join(__dirname, 'site');
+const SITE = path.join(__dirname, 'public');
 const ORIGIN = 'https://kprverse.com';
 const PORT = 3999;
 const PAGES = ['/', '/about', '/gallery', '/journal', '/media', '/protocol',
