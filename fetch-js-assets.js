@@ -12,6 +12,8 @@ function download(url, dest) {
   return new Promise((resolve, reject) => {
     https.get(url, { headers: { 'User-Agent': 'Mozilla/5.0' } }, (res) => {
       if (res.statusCode !== 200) { res.resume(); reject(new Error('HTTP ' + res.statusCode)); return; }
+      const ctype = (res.headers['content-type'] || '').toLowerCase();
+      if (ctype.includes('text/html')) { res.resume(); reject(new Error('HTML response, not an asset')); return; }
       fs.mkdirSync(path.dirname(dest), { recursive: true });
       const out = fs.createWriteStream(dest);
       res.pipe(out);

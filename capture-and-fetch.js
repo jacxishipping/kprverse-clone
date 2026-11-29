@@ -30,6 +30,10 @@ function download(url, dest) {
   return new Promise((resolve, reject) => {
     https.get(url, { headers: { 'User-Agent': 'Mozilla/5.0' } }, (res) => {
       if (res.statusCode !== 200) { res.resume(); reject(new Error('HTTP ' + res.statusCode)); return; }
+      // Nuxt returns SPA HTML (200) for unknown routes; don't save it as an asset.
+      const ctype = (res.headers['content-type'] || '').toLowerCase();
+      const wantsHtml = /\.html?(\?|#|$)/i.test(dest);
+      if (ctype.includes('text/html') && !wantsHtml) { res.resume(); reject(new Error('HTML response, not an asset')); return; }
       fs.mkdirSync(path.dirname(dest), { recursive: true });
       const out = fs.createWriteStream(dest);
       res.pipe(out);
