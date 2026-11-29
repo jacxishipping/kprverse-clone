@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const https = require('https');
 
-const SITE = path.join(__dirname, 'public');
+const SITE = path.join(__dirname, 'site');
 const ASSETS = path.join(SITE, '_assets');
 const FONT_DIR = path.join(ASSETS, 'fonts.gstatic.com');
 const CSS_URL = 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&family=Noto+Sans+TC:wght@400;700;900&display=swap';

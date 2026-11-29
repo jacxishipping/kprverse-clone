@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const https = require('https');
 
-const SITE = path.join(__dirname, 'public');
+const SITE = path.join(__dirname, 'site');
 const ASSETS_DIR = path.join(SITE, '_assets');
 const EXTERNAL_HOSTS = ['a.storyblok.com'];
 const TEXT_EXTS = new Set(['.html', '.css', '.js', '.json', '.svg', '.txt', '.xml', '.webmanifest']);
